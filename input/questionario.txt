@@ -1,0 +1,77 @@
+1. Criptografia em NAS proprietário com KMS: Resposta: Criptografar os dados com uma chave mestra do cliente gerenciada pelo próprio cliente.: Observação: NAS = armazenamento de arquivos conectado à rede, acessível por vários servidores como HD compartilhado.
+2. Número máximo de conexões Aurora MySQL: Resposta: max_connections no grupo de parâmetros da instância.
+3. Lambda – uso do SDK existente: Resposta: Usar o SDK da AWS para Python já instalado no ambiente Lambda.
+4. API GraphQL com AWS AppSync: Resposta: AppSync centraliza consultas a múltiplos bancos, microsserviços e APIs via um único endpoint GraphQL.
+5. Análise de problema em app com Lambda, DynamoDB e SNS: Resposta: Ativar rastreamento X-Ray na função Lambda.
+6. Elastic Beanstalk – política de deploy: Resposta: Rolling with additional batch (mantém capacidade total durante o deploy).
+7. Redução de custo SQS – long polling: Resposta: Configurar WaitTimeSeconds = 20 em ReceiveMessage.
+8. Upload de pacote no Elastic Beanstalk: Requisitos:, Arquivo único ZIP ou WAR, Até 512 MB, Sem pasta pai no nível superior
+9. Aurora com alta disponibilidade: Resposta: Primário na Virgínia e failover para réplica em outra AZ também na Virgínia.
+10. Step Functions – manter entrada original em erro: Resposta: Usar ResultPath em bloco Catch.
+11. Persistência de sessão EC2 + ELB: Resposta: Usar DynamoDB para gerenciar sessões.
+12. Criptografia de múltiplos arquivos: Resposta: GenerateDataKey do KMS para gerar chave única por arquivo.
+13. EC2 cron enviando métricas: Resposta: put-metric-data da AWS CLI.
+14. Logs web – verificar redirecionamentos: Resposta: Guardar logs no S3 e consultar com Athena.
+15. Escalabilidade de leitura Aurora: Respostas corretas:, Criar réplicas do Aurora no mesmo cluster, Criar cluster separado com replicação de binlog
+16. Docker ECS com porta 80: Resposta: Porta do contêiner 80, porta do host 0 (auto-atribuição).
+17. Restrições geográficas: Resposta: Criar ACL no WAF bloqueando países específicos.
+18. Processamento quase em tempo real no DynamoDB: Resposta: Ativar Streams + Lambda acionado por eventos.
+19. Particionamento no Athena – erros comuns: Causas: Concentrar dados em uma partição, Criar muitas partições pequenas
+20. CloudFormation AMI em outra região: Resposta: Copiar AMI para a nova região e atualizar o template.
+21. Microsserviços Docker ECS com cobrança por tarefa: Resposta: Usar Fargate.
+22. Certificados X.509 para IoT: Resposta: Usar ACM.
+23. CodeCommit via HTTPS: Resposta: Criar credenciais Git geradas pelo IAM.
+24. Estratégia de placement ECS: Resposta: spread by attribute: ecs.availability-zone e depois instanceId.
+25. Variáveis de ambiente em contêiner ECS: Resposta: Definir na task definition usando parâmetros de ambiente.
+26. Hooks Lambda no appspec.yaml: Ordem: BeforeAllowTraffic → AfterAllowTraffic.
+27. Site estático S3 com HTTPS: Resposta: Distribuição CloudFront + certificado SSL/TLS + bucket S3 como origem.
+28. Lambda com bibliotecas externas: Resposta: ZIP com código + dependências.
+29. Lambda + API Gateway + RDS – evitar HTTP 500: Resposta: Usar RDS Proxy.
+30. DynamoDB scan grande – reduzir impacto: Resposta: Reduzir tamanho da página (PageSize).
+31. Push de imagem Docker no CodeBuild: Resposta: Adicionar fase post_build no buildspec.yml.
+32. Validação de atualização no ALB com ECS/Lambda: Resposta: Hook BeforeAllowTraffic.
+33. API Gateway – invalidar cache: Resposta: Cabeçalho HTTP Cache-Control: max-age=0.
+34. ECS – minimizar instâncias usadas: Resposta: Estratégia binpack.
+35. Compartilhamento de dados entre contêineres ECS: Resposta: Montar volume compartilhado na mesma task definition.
+36. Atualização rápida de código no ECS com CodeDeploy: Resposta: Tipo Blue/Green.
+37. Acesso público HTTPS e SSH restrito: Resposta: Porta 443 para 0.0.0.0/0 e porta 22 para 192.168.0.0/16.
+38. Cabeçalhos HTTP comuns: x-forwarded-for → IP original do cliente: x-forwarded-proto → protocolo usado (HTTP/HTTPS)
+39. Acesso somente leitura S3 com HTTPS: Resposta: Condição aws:SecureTransport.
+40. Operações idempotentes: Mesma ação várias vezes → mesmo resultado.
+41. DynamoDB – transações: Resposta: TransactWriteItems.
+42. Throttling / Rate limit: Rate limit = limite da estrada: Throttling = polícia bloqueando
+43. Evitar throttling DynamoDB: Resposta: Retrys com exponential backoff.
+44. PKI gerenciada na AWS: Resposta: AWS Private Certificate Authority.
+45. Acesso somente leitura DynamoDB via IAM: Resposta: Política gerenciada pelo cliente anexada ao grupo.
+46. Migração app local para AWS: Resposta: RDS + Elastic Beanstalk.
+47. Elasticidade RDS/Aurora para e-commerce: Resposta: Aurora MySQL + Auto Scaling baseado na média de conexões.
+48. Métricas personalizadas por localização no CloudWatch: Resposta: Filtro de métricas usando dimensão de localização.
+49. Scan DynamoDB 50 GB rápido e seguro: Resposta: Parallel Scan + throttling controlado.
+50. Chave primária DynamoDB: Configuração: supplierId como partition key + transactionTime como sort key.
+51. Athena – timeout com partições Hive: Resposta: MSCK REPAIR TABLE.
+52. Lambda acionada pelo CodePipeline: Resposta: Regra no EventBridge (CloudWatch Events).
+53. Endpoint REST barato para app de notícias: Resposta: API Gateway + Lambda + cache habilitado.
+54. Lambda@Edge: Definição: Lambda executado na borda da CloudFront.: Origin Response → usado para redirecionar 404 do origin.
+55. EBS com criptografia: Resposta: Criar volume EBS com criptografia habilitada.
+56. DynamoDB leitura fortemente consistente: Resposta: ConsistentRead = true.
+57. AWS CDK: Framework IaC → código → CloudFormation.
+58. AWS SAM CLI: sam local invoke → testa Lambda localmente.
+59. Cognito + IAM Roles: Identity pools → roles por tipo de usuário.
+60. API Gateway WebSocket – roteamento por action: route selection expression = $request.body.action.
+61. AWS AppConfig: Criptografia em repouso = KMS da AWS + opção de chave própria.
+62. AWS Amplify: Front-end conectado a serviços AWS sem gerenciar infra.
+63. CodePipeline vs CodeBuild: CodePipeline = CI/CD completo: CodeBuild = apenas build/test.
+64. AWS Cloud9: IDE baseado em navegador, integrado com AWS.
+65. AWS CodeCommit: Repositório Git gerenciado, com criptografia.
+66. Amazon EFS: Storage central, escalável, acessível por Lambda, ECS e EC2.
+67. Storage Gateway: Integração híbrida on-premises → AWS.
+68. Consumo capacidade DynamoDB: Métricas: ConsumedReadCapacityUnits e ConsumedWriteCapacityUnits.
+69. Route 53 – health check: failure threshold define endpoint unhealthy.
+70. IAM Cross-Account: Roles em contas alvo + assumir via conta Dev.
+71. Shield: Proteção DDoS para CloudFront, Route 53, ALB e EC2.
+72. S3 static website: Habilitar static website hosting + index document + acesso público (s3:GetObject).
+73. CloudWatch Cross-Account/Cross-Region dashboard: Painel unificado de métricas e alarmes multi-conta/região.
+74. EFS + Lambda em VPC: Armazenamento de logs e arquivos compartilhável com outros serviços e on-premises.
+75. MemoryDB – service-linked role: Permissão iam:CreateServiceLinkedRole necessária.
+76. ACM – renovação automática: Renova se CNAME válido e certificado em uso; envia notificações se não validado.
+77. Cognito – autenticação adaptativa: Bloqueia logins de alto risco, permite logins de qualquer origem.

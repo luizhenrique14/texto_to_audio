@@ -1,0 +1,104 @@
+Quando se precisa criptografar arquivos utilizando KMS em uma rede NAS proprietaria, a melhor forma de fazer isso e: Criptografe os dados diretamente com uma chave mestra do cliente gerenciada pelo próprio cliente, quando se trata de uma rede NAS  é proprietário e, portanto, não será compatível com as chaves mestras do cliente gerenciadas pela AWS.
+
+O que e uma rede NAS?
+NAS (Network Attached Storage) é um armazenamento de arquivos conectado à rede, acessado por vários servidores como se fosse um HD compartilhado.
+Os dados ficam centralizados e são acessados via rede, não diretamente no servidor.
+Lambda@Edge é o Lambda que roda na borda da CloudFront, processando requisições perto do usuário para reduzir latência e aplicar regras de segurança ou personalização.
+
+Lambda@Edge – Origin Response: redirecionar usuários após erro 404 do ALB exige interceptar a resposta que vem do origin antes de ir ao viewer; o evento Origin Response é o único que recebe o status HTTP do origin (404) e permite alterar a resposta para um redirect
+
+Amazon EBS – armazenamento de longo prazo montável para EC2 com criptografia: a solução correta é anexar um volume Amazon EBS e habilitar criptografia na criação, pois EBS é storage em bloco, persistente e montável, suportando criptografia em repouso e em trânsito; o Amazon S3 não serve porque é storage de objetos, não é montável diretamente em EC2 e não atende ao requisito de disco anexado à instância, mesmo tendo criptografia por padrão.
+
+Amazon DynamoDB – leitura fortemente consistente: para evitar leitura de dados antigos em um ambiente com múltiplas instâncias atualizando registros, o Developer deve definir ConsistentRead = true nas chamadas GetItem, garantindo strong consistency ao invés da consistência eventual padrão, ponto clássico de prova.
+
+AWS CDK – definição e funcionamento: é um framework de Infrastructure as Code que permite definir recursos AWS usando linguagens como TypeScript, Python ou Java. O CDK traduz esse código em templates AWS CloudFormation, que são executados para criar e gerenciar a infraestrutura. Cai na prova como alternativa moderna ao CloudFormation manual.
+
+AWS SAM CLI – execução local de Lambda: para testar e debugar funções Lambda localmente definidas em templates SAM, a forma correta é usar o comando sam local invoke especificando a função, pois ele simula o ambiente Lambda localmente; Console AWS, AWS CDK CLI e execução direta não permitem rodar Lambda localmente, o que é ponto direto de prova.
+
+Amazon Cognito e IAM Roles – controle eficiente de acesso ao S3 por tipo de usuário: para atender usuários registrados e convidados em escala, o recomendado é usar Amazon Cognito com identity pools para fornecer roles autenticadas e não autenticadas e usar IAM Roles assumidas pela aplicação conforme o tipo de usuário; isso evita chaves no código, não cria milhares de IAM users e é o padrão seguro e eficiente cobrado na prova.
+
+Amazon API Gateway WebSocket – roteamento por action: para integrar diferentes rotas com base no campo action do JSON, a forma mais simples é definir o route selection expression como $request.body.action, permitindo que o API Gateway direcione automaticamente a requisição sem lógica extra, padrão direto de prova.
+
+AWS AppConfig – criptografia de dados em repouso: os dados são automaticamente criptografados com chaves pertencentes à AWS via KMS e essa camada não pode ser desabilitada; para requisitos mais rígidos, o desenvolvedor pode adicionar uma segunda camada de criptografia usando chaves gerenciadas pelo cliente, ponto clássico de prova.
+
+AWS Amplify – definição e uso: é um serviço e framework para criar aplicações web e mobile com backend gerenciado, oferecendo autenticação, APIs, storage e hosting integrados a serviços AWS. Funciona conectando o front-end diretamente aos serviços AWS sem gerenciar infraestrutura
+
+AWS CodePipeline vs CodeBuild – automação de CI/CD: Pergunta – qual serviço AWS automatiza build, test e deploy a cada mudança de código em um modelo CI/CD? Resposta: AWS CodePipeline, pois ele orquestra todo o fluxo de entrega contínua; CodeBuild não, porque faz apenas build e testes, sem pipeline ou deploy,
+
+AWS Cloud9 – definição e uso: é um IDE baseado em navegador para desenvolver, executar e depurar código diretamente na AWS. Ele já vem integrado com serviços AWS e credenciais IAM, eliminando configuração local, e aparece em prova como ambiente de desenvolvimento gerenciado.
+
+AWS CodeCommit – controle de versão de código: é o serviço correto porque fornece repositórios Git gerenciados, com criptografia em trânsito e em repouso, suporte a pull requests, branches e controle de acesso; CodeBuild é CI, S3 é storage de objetos e Cloud9 é IDE, distinção clássica de prova.
+
+Amazon EFS – storage central e escalável: Pergunta – qual storage escala sob demanda e pode ser usado por múltiplas EC2 e funções Lambda? Resposta: Amazon Elastic File System (EFS), pois é um sistema de arquivos gerenciado, escalável automaticamente e compatível com EC2, ECS e Lambda; EBS, ElastiCache e Storage Gateway não atendem esse cenário
+
+AWS Storage Gateway – finalidade: é um serviço para integração híbrida, conectando ambientes on-premises ao storage da AWS. Ele permite usar S3, EBS ou Glacier como extensão do datacenter local via file, volume ou tape gateway, cobrando em prova como solução híbrida, não cloud-native.
+
+Amazon DynamoDB – uso de capacidade provisionada: Pergunta – como verificar se a capacidade provisionada está sendo bem utilizada? Resposta: monitorar no CloudWatch as métricas ConsumedReadCapacityUnits e ConsumedWriteCapacityUnits, pois elas mostram o consumo real de RCUs e WCUs ao longo do tempo; throttling, CloudTrail e X-Ray não medem uso de capacidade
+
+
+Amazon Route 53 – health check: Pergunta – qual parâmetro define quando um endpoint é considerado não saudável? Resposta: failure threshold, pois ele determina quantas falhas consecutivas o Route 53 aceita antes de marcar o endpoint como unhealthy; latência, fault tolerance e network response não são critérios
+
+AWS IAM Cross-Account Role – acesso entre contas: Pergunta – qual a forma mais eficiente para um usuário da conta Dev acessar Prod e Test? Resposta: criar IAM Roles nas contas Production e Testing com as permissões necessárias e permitir que o usuário da conta Development assuma essas roles, pois é o modelo padrão de acesso cross-account; criar múltiplos usuários ou grupos não é permitido nem eficiente
+
+Amazon Route 53 – DNS, roteamento e health check: Pergunta – como registrar domínio, rotear tráfego e verificar integridade dos recursos? Resposta: usar o Route 53 para registrar o domínio, configurar o roteamento de tráfego e definir health checks
+
+AWS Shield – finalidade: é um serviço de proteção contra ataques DDoS para aplicações na AWS. Ele protege recursos como CloudFront, Route 53, ALB e EC2
+
+Amazon S3 Static Website – resumo para prova: Pergunta – o que é obrigatório para hospedar um site estático público no S3? Resposta: habilitar static website hosting informando o index document e liberar acesso público concedendo s3:GetObject via bucket policy, pois o index é obrigatório e o site precisa ser público
+
+Amazon CloudWatch Cross-Account e Cross-Region Dashboard – definição e uso: é um dashboard centralizado que permite visualizar métricas e alarmes de múltiplas contas AWS e regiões em um único painel. Serve para monitoramento unificado em ambientes multi-account/multi-region, sem precisar trocar de conta ou região
+
+Amazon EFS – armazenamento compartilhado para Lambda: Pergunta – onde armazenar arquivos de resultado e log gerados por Lambda em VPC acessíveis por outros serviços e on-premises? Resposta: Amazon Elastic File System (EFS), pois é um sistema de arquivos NFS gerenciado, montável em Lambda, compartilhável entre serviços e ambientes on-premisses/locais
+
+Amazon MemoryDB – service-linked role: Pergunta – o que é necessário antes de substituir a policy padrão por uma customizada? Resposta: ter permissão para chamar iam:CreateServiceLinkedRole, pois service-linked roles exigem essa permissão para criação/gerenciamento; não é preciso root, TAM, nem editar policy gerenciada da AWS
+
+AWS Certificate Manager (ACM) – renovação automática: Pergunta – o que o ACM faz antes da expiração de um certificado validado por DNS? Resposta: se o certificado estiver em uso por um serviço AWS e o CNAME do ACM estiver acessível no DNS público, o ACM renova automaticamente o certificado; se o domínio não estiver validado, o ACM envia notificações via Health/EventBridge antes da expiração.
+
+Uma empresa implementou um novo aplicativo web que utiliza o Amazon Cognito para autenticação. A empresa deseja permitir o login a partir de qualquer origem, mas também quer bloquear automaticamente todas as tentativas de login caso o nível de risco seja elevado. Qual recurso do Amazon Cognito atenderá a esses requisitos? Autenticação adaptativa / Adaptive authentication.
+
+
+VPC Flow Logs – Verificação de tráfego em Subnet-X: para confirmar se o tráfego da VPN Border Gateway Protocol (BGP) chega à Subnet-X, use VPC Flow Logs, pois eles registram tráfego de entrada e saída nas interfaces de rede, subnets ou VPC. 
+
+Amazon API Gateway – Métrica de desempenho (tempo total): medir o tempo entre o recebimento da requisição pelo API Gateway e a resposta ao cliente: Latency, pois inclui todo o processamento do API Gateway + integração. IntegrationLatency mede apenas o tempo do backend, por isso está incorreta para esse caso.
+
+Elastic Beanstalk – Downtime: downtime é o período em que a aplicação fica indisponível para os usuários (site fora do ar). O deployment Immutable evita downtime porque cria novas instâncias com a nova versão enquanto as antigas continuam atendendo; só ocorre a troca após sucesso, garantindo disponibilidade contínua e rollback rápido.
+
+AWS STS assume-role – Teste de permissões IAM: para testar as permissões do role usado pela aplicação serverless, o comando correto é aws sts assume-role, pois ele permite assumir o role e obter credenciais temporárias para executar chamadas ao DynamoDB e validar acesso.
+
+AWS KMS GenerateDataKey – Criptografia de dados no Lambda: para criptografar dados ~1 MB antes de enviar a outro serviço, use GenerateDataKey, pois ele retorna uma data key para criptografia local e a chave já cifrada pelo KMS. Passar os dados diretamente para o AWS KMS e emitir a API ReEncrypt para criptografia" está incorreto. A API de recriptografia descriptografa os dados antes de criptografá-los novamente no AWS KMS. Nesse caso, os dados não estão criptografados e as operações não podem ser realizadas no KMS, pois o tamanho dos dados excede o limite máximo de 4096 bytes do KMS.
+
+AWS Certificate Manager (ACM) – Renovação de certificado importado: certificado X.509 importado não é renovado automaticamente pelo ACM; para manter acesso seguro, é necessário solicitar um novo certificado no ACM (se optar por ACM-managed, com renovação automática) ou importar um novo certificado emitido pelo terceiro antes do vencimento.
+
+Amazon S3 Event Notification – Criação de objetos: para receber e-mails via SNS sempre que um novo objeto for criado no bucket, configure uma notificação para s3:ObjectCreated:*, pois o wildcard captura todas as formas de criação (PUT, POST, COPY). Usar apenas Put não cobre todos os cenários
+
+Amazon CloudWatch ThrottlingException – Boa prática: ao receber erro HTTP 400 por throttling em chamadas da API, a primeira ação correta é retry com exponential backoff, pois reduz picos de requisição e respeita os limites do serviço. Aumentar limite ou mudar ferramenta não resolve a causa inicial.
+
+AWS Lambda /tmp – Criptografia em repouso: para garantir criptografia dos dados sensíveis gravados em /tmp, configure a função Lambda para usar uma AWS KMS CMK gerenciada pelo cliente e gere uma data key para criptografar os dados antes de escrever no disco. EBS e S3 não podem ser montados no Lambda; TLS é apenas em trânsito. 
+
+Amazon API Gateway – Mapeamento de parâmetros: para converter query string parameters em argumentos para a função Lambda, o Developer deve criar um mapping template, que permite transformar e mapear parâmetros da requisição para o formato esperado pelo Lambda. Request validation e tipo de integração não fazem essa conversão.
+
+AWS CloudFormation DELETE_FAILED – Security Group: quando o stack falha ao deletar um security group (ex.: ENI ainda associado), a ação correta é marcar o recurso como Retain no template e excluir o stack. Depois, remover o security group manualmente. DependsOn, mudança de logical ID ou change set não resolvem bloqueio de exclusão.
+
+Application Load Balancer + ACM (Certificate Manager) – HTTPS: para garantir HTTPS entre clientes e o ALB, basta associar o certificado X.509 do ACM (Certificate Manager) diretamente ao listener HTTPS do ALB pelo Console. Não é necessário configurar certificados nas instâncias EC2 nem exportar chaves. 
+
+Amazon CloudFront (CDN – Content Delivery Network): melhoria de performance global: para um site estático no Amazon S3 (Simple Storage Service) acessado mundialmente, use CloudFront, que faz cache do conteúdo em edge locations próximas aos usuários, reduzindo latência. Transfer Acceleration é para upload e ElastiCache não cacheia S3
+
+AWS AppSync (GraphQL gerenciado) – Performance e conformidade HIPAA: para reduzir latência e atender requisitos de criptografia, configure o API Cache para Full request caching e habilite criptografia de dados em repouso (at rest) e em trânsito (in transit). Full cache maximiza performance; criptografia é obrigatória para HIPAA.
+
+AWS Cloud9 (IDE – Integrated Development Environment) – Setup rápido: para gastar o mínimo tempo configurando recursos, o developer deve criar um ambiente AWS Cloud9 com EC2 (Elastic Compute Cloud), pois a AWS provisiona a instância, gerencia o ciclo de vida e já entrega CLI, Git e runtimes prontos. SSH exige configuração manual. 
+
+Amazon Cognito Identity Pools (identidades federadas) – Autenticação e autorização: para suportar SAML (Security Assertion Markup Language), login social e acesso autorizado a Amazon S3 (Simple Storage Service) e Amazon DynamoDB, use Cognito Identity Pools, pois eles federam múltiplos IdPs e entregam credenciais temporárias via IAM com mínimo código adicional.
+
+AWS Lambda – Versions e Aliases: para atualizar o código sem alterar o endpoint do Amazon API Gateway (serviço de API REST gerenciado), crie versions e aliases no Lambda, pois o alias aponta para uma versão específica e o API Gateway invoca sempre o mesmo ARN do alias. Assim, o código muda sem reconfigurar a API.
+
+AWS Step Functions (orquestração serverless) – Otimização de performance: para que múltiplas funções Lambda executem buscas mais rápido, use o Parallel State, que executa todos os ramos simultaneamente. Isso reduz o tempo total de execução comparado à execução sequencial. 
+
+Amazon CloudWatch Metrics (monitoramento e alarmes) + Amazon SNS (Simple Notification Service): para notificar quando a taxa de erro da API externa ultrapassar 10% por hora, crie métricas no CloudWatch (nativas ou customizadas), configure um CloudWatch Alarm com threshold de 10% e associe ao tópico SNS existente. CloudTrail e X-Ray não são para alerta por taxa de erro.
+
+Amazon ElastiCache (cache em memória) – Estratégia de cache em tempo real: para dashboards que exigem dados atualizados em tempo real, use write-through cache, pois toda escrita no banco também atualiza o cache imediatamente, evitando dados desatualizados. Lazy-loading e write-behind não garantem consistência imediata. 
+
+AWS CodeCommit (repositório Git gerenciado) – Autenticação HTTPS: para migrar um repositório clonado via HTTPS, é necessário criar credenciais de Git no IAM (Identity and Access Management), que geram usuário e senha específicos para o CodeCommit. Token do GitHub, role EC2 ou chaves SSH não se aplicam a esse método.
+
+Amazon API Gateway (serviço de APIs REST) – API Key e Usage Plan: o erro 403 ocorre porque a API key recém-criada não está associada a um Usage Plan. É obrigatório chamar createUsagePlanKey para vincular a API key ao Usage Plan, que controla acesso e throttling. Criar a key sozinha não concede permissão.
+
+AWS CDK (Cloud Development Kit) – Reversão de erros: para permitir rollback automático em caso de erro, o desenvolvedor deve fazer mudanças apenas na fase de deployment, nunca durante a synthesis, pois após a síntese o AWS CloudFormation gerencia o stack e consegue reverter automaticamente se o deploy falhar.

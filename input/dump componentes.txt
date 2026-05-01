@@ -1,0 +1,224 @@
+Começando por Lambda.
+
+Memória define CPU e rede.
+Mais memória, mais poder de processamento.
+Timeout máximo: quinze minutos.
+Barra tmp suporta até dez gigabytes.
+Reserved Concurrency limita execuções e protege funções críticas.
+Provisioned Concurrency elimina cold start.
+
+Grave isso.
+Memória impacta CPU.
+Timeout é quinze minutos.
+Reserved limita. Provisioned aquece.
+
+Lambda orientada a eventos.
+
+SQS, DynamoDB Streams e Kinesis exigem Event Source Mapping.
+Habilitar stream não é suficiente. Precisa mapping.
+Batch size não é concorrência.
+Concorrência é configuração separada.
+
+Erro em Lambda.
+
+Invocação assíncrona faz retry automático.
+Falhou? Use DLQ ou destinos.
+Em SQS, visibility timeout deve ser maior que o tempo de processamento.
+Se for menor, a mensagem reaparece.
+
+Segurança em Lambda.
+
+Segredo nunca fica no código.
+Use Secrets Manager.
+Lambda usa IAM Role. Nunca IAM User.
+
+Deploy de Lambda.
+
+Zip até duzentos e cinquenta megabytes descompactado.
+Container image até dez gigabytes.
+Canary deployment usa alias.
+
+Agora API Gateway.
+
+Edge-Optimized é global e usa CloudFront automaticamente.
+Regional é padrão.
+Private é interno via VPC.
+
+Integração.
+
+Lambda Proxy repassa a requisição inteira.
+Backend não pronto? Use MOCK.
+
+Cache é configurado por stage.
+Mudou API? Precisa redeploy.
+Stage pode ter variáveis usadas pelo Lambda.
+
+AppSync.
+
+Integra com Lambda, DynamoDB e HTTP.
+Processo longo? Use Event Mode.
+Resolver transforma a requisição.
+Pode usar VTL ou JavaScript.
+
+Agora DynamoDB.
+
+Tem partition key? Use Query.
+Scan lê a tabela inteira.
+Scan em tabela grande é erro clássico.
+
+Novo padrão de acesso? Crie GSI.
+LSI mantém mesma partition key.
+GSI cria nova partition key.
+
+Erro ProvisionedThroughputExceededException não é bug.
+É falta de capacidade.
+Resolva aumentando RCU e WCU.
+Ou usando exponential backoff.
+Ou ativando On-Demand.
+
+TTL remove itens automaticamente.
+TTL não consome write capacity.
+
+BatchGetItem pode retornar UnprocessedKeys.
+UnprocessedKeys sempre exige retry com backoff.
+
+Strongly consistent read custa o dobro.
+Padrão é eventual consistency.
+
+SQS.
+
+Standard não garante ordem.
+FIFO garante ordem e evita duplicação.
+Visibility timeout maior que execução.
+Falhou várias vezes? DLQ.
+
+SNS.
+
+Um publisher.
+Vários subscribers.
+Filter policy direciona mensagens.
+
+EventBridge.
+
+Substitui cron em servidor.
+Usa rate ou cron expression.
+Orquestra Lambda, Step Functions e SNS.
+
+Agora armazenamento.
+
+S3 armazena objeto.
+Não é sistema de arquivos.
+Alta durabilidade.
+
+Criptografia.
+
+SSE-S3 usa chave da AWS.
+SSE-KMS usa KMS.
+Pode exigir header de criptografia no PutObject.
+
+Erro 403 pode ser Block Public Access.
+Lifecycle move para Glacier automaticamente.
+Transformar objeto na leitura? Use S3 Object Lambda.
+
+Banco relacional.
+
+Multi-AZ é alta disponibilidade.
+Não escala leitura.
+Leitura pesada? Use Read Replica.
+Evitar senha fixa? IAM Database Authentication.
+
+Cache.
+
+Leitura repetida? Use ElastiCache.
+Redis ou Memcached.
+
+Segurança profunda.
+
+Secrets Manager tem rotação automática.
+Cross-account exige Customer Managed Key no KMS.
+
+Parameter Store é configuração simples.
+Não tem rotação automática nativa.
+
+Cross-account é AssumeRole.
+Pode exigir MFA.
+Sempre princípio do menor privilégio.
+
+KMS.
+
+AWS Managed Key tem menos controle.
+Customer Managed Key permite controle fino e acesso cross-account.
+
+Cognito.
+
+User Pool autentica e emite JWT.
+Identity Pool gera credenciais AWS temporárias.
+
+ACM gerencia certificados.
+CloudFront exige certificado em us-east-1.
+
+Proteção de aplicação web é WAF.
+
+Infraestrutura como código.
+
+CloudFormation usa pseudo parameter AWS::Region.
+DeletionPolicy Retain mantém recurso.
+RetainExceptOnCreate remove se falhar criação.
+
+SAM.
+
+Canary clássico é dez por cento por dez minutos.
+Requer AutoPublishAlias.
+
+CI/CD.
+
+Commit dispara pipeline.
+Pipeline automatiza build e deploy.
+Pode ter aprovação manual.
+
+CodeBuild compila usando buildspec.yml.
+CodeDeploy exige appspec.yml na raiz.
+Amplify simplifica deploy de frontend.
+Branches representam ambientes.
+AppConfig altera comportamento sem redeploy.
+
+Observabilidade.
+
+Métrica é CloudWatch.
+Auditoria é CloudTrail.
+Buscar erro estruturado? Logs Insights.
+
+Step Functions.
+
+Retry é configurado na definição da máquina.
+Não no código.
+
+X-Ray mostra rastreamento distribuído.
+Mostra service map.
+Analisa latência entre serviços.
+
+Kinesis processa streaming em tempo real.
+Pode acionar Lambda.
+
+OpenSearch faz busca textual e analytics.
+Athena executa SQL diretamente no S3.
+
+EBS é disco de bloco para EC2.
+Pode ser criptografado.
+
+EFS é sistema de arquivos compartilhado e Multi-AZ.
+
+ECR armazena imagens Docker.
+Lambda container ou ECS usam ECR.
+
+ECS orquestra containers.
+Fargate elimina gerenciamento de servidor.
+
+EKS é Kubernetes gerenciado.
+Mais complexo que ECS.
+
+CloudFront é CDN global.
+Pode usar OAI para proteger S3.
+
+Route 53 é DNS gerenciado.
+Suporta failover routing.

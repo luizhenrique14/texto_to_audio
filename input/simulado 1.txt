@@ -1,0 +1,250 @@
+O número máximo de conexões permitidas a uma instância de banco de dados Aurora MySQL é determinado pelo parâmetro max_connections no grupo de parâmetros de nível de instância para a instância de banco de dados.
+Você pode aumentar o número máximo de conexões com sua instância de banco de dados Aurora MySQL escalando a instância para uma classe de instância de banco de dados com mais memória ou definindo um valor maior para o parâmetro max_connections no grupo de parâmetros de banco de dados da sua instância, até 16.000.
+"max_connections" é a resposta correta
+
+A melhor prática para desenvolvimento Lambda é incluir todas as dependências usadas pela sua função Lambda no pacote, incluindo o SDK da AWS. No entanto, como esta pergunta solicita especificamente que sejam feitas as mínimas alterações possíveis no código do aplicativo, o desenvolvedor pode usar o SDK para Python instalado no ambiente Lambda para fazer o upload do arquivo para o Amazon S3.
+Use o SDK da AWS para Python que está instalado no ambiente de execução do Lambda" é a resposta correta
+
+Por que usar API GraphQL no AWS AppSync é a solução correta para clientes móveis que precisam consultar vários serviços e bancos de dados a partir de um único endpoint?
+A solução correta é API GraphQL no AWS AppSync, porque o AppSync permite que o front-end consulte múltiplos bancos, microsserviços e APIs usando um único endpoint GraphQL, algo que uma API REST no API Gateway não consegue fazer, já que cada recurso exigiria seu próprio endpoint.
+Explicação curta:
+	• GraphQL no AppSync centraliza consultas complexas em um único endpoint.
+	• REST no API Gateway cria um endpoint por recurso, aumentando a quantidade de chamadas e complicando o front-end.
+	• No cenário apresentado, AppSync atua como camada unificada para acessar Lambda, DynamoDB e outros serviços.
+
+As APIs GraphQL criadas com o AWS AppSync oferecem aos desenvolvedores front-end a capacidade de consultar vários bancos de dados, microsserviços e APIs a partir de um único endpoint GraphQL. Isso não seria possível com uma API REST executada no API Gateway, que teria um único destino para cada endpoint da API.
+O diagrama de exemplo abaixo ilustra uma solução que inclui o AWS AppSync na frente de clientes móveis. Os serviços se conectam ao Lambda e ao DynamoDB por meio do API Gateway e do AppSync.
+CORRETO: "API GraphQL no AWS AppSync" é a resposta correta (conforme explicado acima).
+
+
+Um desenvolvedor criou recentemente um aplicativo que utiliza uma função AWS Lambda, uma tabela Amazon DynamoDB e também envia notificações usando o Amazon SNS. O aplicativo não está funcionando como esperado e o desenvolvedor precisa analisar o que está acontecendo em todos os componentes do aplicativo.
+Qual é a MELHOR maneira de analisar o problema?
+Ativar rastreamento de raios X / x-Ray para a função Lambda
+
+
+Qual política de implantação do Elastic Beanstalk mantém a capacidade total durante o deploy, usando as instâncias existentes, evitando degradação do serviço?
+Rolling with additional batch
+
+Para reduzir o custo das ações de API executadas em uma fila do Amazon SQS, um desenvolvedor decidiu implementar o long polling. Qual das seguintes modificações o desenvolvedor deve fazer nas ações da API?
+Configure a ReceiveMessageAPI com um WaitTimeSecondsvalor de 20.
+Para reduzir chamadas ao SQS e melhorar a eficiência da leitura de mensagens, o correto é configurar o WaitTimeSeconds = 20 na operação ReceiveMessage (long polling).
+As outras opções estão incorretas porque tratam de configurações que não têm relação com long polling:
+	• DelaySeconds → atrasa a entrega das mensagens.
+	• VisibilityTimeout → controla quanto tempo a mensagem fica invisível após ser lida.
+	• MessageRetentionPeriod → define quanto tempo a mensagem permanece na fila.
+
+
+Ao usar o console do AWS Elastic Beanstalk para implantar um novo aplicativo ou uma versão de um aplicativo, você precisará fazer o upload de um pacote de origem. Seu pacote de origem deve atender aos seguintes requisitos:
+  • Consiste em um único arquivo ZIP ou WAR (você pode incluir vários arquivos WAR dentro do seu arquivo ZIP)
+  • Não exceder 512 MB
+  • Não inclua uma pasta pai ou diretório de nível superior (subdiretórios são permitidos)
+
+Uma organização lida com dados que exigem alta disponibilidade em seu banco de dados relacional. A sede principal da organização está localizada na Virgínia, com escritórios menores na Califórnia. A sede principal utiliza os dados com mais frequência do que os escritórios menores. Como o desenvolvedor deve configurar seus bancos de dados para atender aos padrões de alta disponibilidade?
+Crie um banco de dados Aurora com o banco de dados primário na Virgínia e especifique o failover para a réplica Aurora em outra Zona de Disponibilidade na tambem na Virgínia.
+"Criar um banco de dados Aurora com o banco de dados primário na Virgínia e especificar o failover para a réplica Aurora em outra Zona de Disponibilidade na Califórnia" está incorreta. Isso pode causar problemas de latência para a sede principal na Virgínia.
+
+Step Functions, Para manter a entrada original do estado junto com a mensagem de erro quando algo falha, o desenvolvedor deve:
+Usar ResultPath dentro de um bloco Catch
+Isso permite combinar o erro com a entrada original, preservando ambos na saída do estado.
+
+Um desenvolvedor está projetando um aplicativo tolerante a falhas que utilizará instâncias do Amazon EC2 e um Elastic Load Balancer. O desenvolvedor precisa garantir que, se uma instância do EC2 falhar, os dados da sessão não sejam perdidos. Como isso pode ser feito? Utilize o Amazon DynamoDB para realizar o gerenciamento de sessões em escala.
+Um desenvolvedor está trabalhando em um aplicativo que precisa salvar centenas de arquivos confidenciais. O aplicativo precisa criptografar cada arquivo usando uma chave exclusiva antes de armazená-lo.
+O que o desenvolvedor deve fazer para implementar isso no aplicativo?
+Utilize a API GenerateDataKey do AWS KMS para obter uma chave de dados, use essa chave para criptografar os dados e armazene tanto a chave de dados criptografada quanto os dados.
+
+Um desenvolvedor está escrevendo um código para ser executado em uma tarefa cron em uma instância do Amazon EC2, que envia informações de status sobre o aplicativo para o Amazon CloudWatch.
+Qual método o desenvolvedor deve usar?
+Utilize o comando put-metric-data da AWS CLI.
+
+Um desenvolvedor deseja verificar se os redirecionamentos estão funcionando conforme o esperado. Qual é a maneira mais eficiente para o desenvolvedor acessar os logs da web e analisá-los?
+Armazene os registros em um bucket do S3 e use o Athena para executar consultas SQL
+
+
+Uma análise das métricas do Amazon CloudWatch mostra que há um grande número de leituras ocorrendo em um banco de dados primário construído no Amazon Aurora com MySQL. O que um desenvolvedor pode fazer para melhorar a escalabilidade de leitura do banco de dados? 
+Crie réplicas do Aurora no mesmo cluster da instância primária do banco de dados e Crie um cluster Aurora MySQL separado e configure a replicação de binlog.
+CORRETO: "Criar réplicas do Aurora no mesmo cluster que a instância primária do banco de dados" é a resposta correta (conforme explicado acima).
+CORRETO: "Criar um cluster Aurora MySQL separado e configurar a replicação de binlog" também é uma resposta correta (como explicado acima).
+
+Um desenvolvedor irá iniciar vários contêineres Docker em um novo cluster Amazon ECS usando o tipo de inicialização EC2. Todos os contêineres executarão um serviço web na porta 80.
+Qual é a maneira MAIS FÁCIL para o desenvolvedor configurar a definição da tarefa para garantir que os serviços da web funcionem corretamente e que não haja conflitos de porta nas instâncias do host?
+Especifique a porta 80 para a porta do contêiner e a porta 0 para a porta do host.
+
+Uma organização está vendendo artigos comemorativos que são ilegais em determinados países. Como um desenvolvedor pode restringir o acesso ao site a países onde esses artigos são ilegais?
+Crie uma ACL da Web no AWS WAF com uma regra que corresponda aos países especificados e bloqueie o acesso.
+
+Como processar quase em tempo real registros inseridos ou atualizados em uma tabela DynamoDB, fazendo o mínimo de mudanças no código existente?
+Ativar DynamoDB Streams e usar um AWS Lambda acionado por esses eventos para processar os registros automaticamente.
+
+Quais ações podem anular os benefícios de particionar dados no Amazon Athena?
+	• Concentrar a maior parte dos dados em uma única partição, criando forte desequilíbrio.
+	• Criar partições excessivamente detalhadas, resultando em muitas partições pequenas e ineficientes.
+
+Ao tentar criar uma pilha CloudFormation em us-west-1, a implantação falha porque o ID da AMI personalizada usada em us-east-1 não existe na nova região. O que fazer com o mínimo de esforço operacional?
+Copiar a AMI da us-east-1 para us-west-1 e atualizar o template do CloudFormation com o novo ID da AMI da região de destino.
+
+
+Como executar microsserviços Docker no ECS com cobrança por tarefa, sem gerenciar servidores?
+Explicação:
+Fargate executa contêineres sem servidores, iniciando cada tarefa conforme necessário e cobrando apenas pela execução. Outras opções, como ECS com EC2 ou apenas Auto Scaling, exigem pagamento por instâncias ou não definem o tipo de lançamento, perdendo o benefício de cobrança por tarefa.
+Usar Amazon ECS com o tipo de lançamento Fargate, que cobra por tarefa executada e dispensa gerenciamento de infraestrutura.
+
+
+Como fornecer certificados X.509 e habilitar comunicações seguras TLS para dispositivos IoT na AWS?
+Usar o AWS Certificate Manager (ACM) para emitir e gerenciar certificados X.509 e garantir comunicação TLS segura para dispositivos IoT.
+Explicação:
+O ACM é o serviço adequado para provisionar certificados usados em conexões TLS/SSL em diversos serviços, incluindo IoT Core e Greengrass. Outras opções citadas não servem: a CA privada da AWS não atua pela internet, e nem o IoT Core nem o Greengrass funcionam como autoridades certificadoras.
+
+
+
+O que deve ser criado antes de migrar um repositório clonado para o CodeCommit via HTTPS?
+Criar credenciais Git geradas pelo IAM, que fornecem usuário e senha para autenticação HTTPS no CodeCommit.
+Explicação:
+Para acessar o CodeCommit via HTTPS, é necessário usar credenciais Git geradas pelo IAM (ou chaves de acesso, que não estavam entre as opções). Chave SSH não serve para HTTPS, token do GitHub não autentica no CodeCommit e função IAM em EC2 não substitui as credenciais Git.
+
+Qual o efeito da estratégia de placement especificada (spread por attribute:ecs.availability-zone e depois instanceId)?
+Distribui as tarefas de forma equilibrada entre as Availability Zones e, dentro de cada AZ, distribui as tarefas de forma equilibrada entre as instâncias.
+Explicação:
+A estratégia spread equilibra a colocação com base no campo especificado. Primeiro ela espalha tarefas entre as zonas (attribute:ecs.availability-zone) para balancear AZs; em seguida espalha entre instanceId, balanceando as tarefas entre as instâncias dentro de cada AZ. Não usa binpack nem random, então não há empacotamento por memória/CPU nem colocação aleatória.
+
+
+Como as variáveis ​​de ambiente devem ser passadas para o contêiner?
+Utilize parâmetros avançados de definição de contêiner e defina variáveis ​​de ambiente no parâmetro de ambiente dentro da definição do serviço.
+
+Pergunta (resumida):
+Qual é a ordem válida de hooks no appspec.yaml ao usar CodeDeploy para implantar uma atualização no AWS Lambda?
+Resposta (resumida):
+A ordem correta é BeforeAllowTraffic → AfterAllowTraffic.
+Explicação:
+Em implantações Lambda, o appspec.yaml usa apenas dois hooks:
+	• BeforeAllowTraffic (executado antes de o tráfego ser direcionado para a nova versão)
+	• AfterAllowTraffic (executado depois que o tráfego foi liberado)
+Os demais conjuntos de hooks pertencem a outros tipos de implantação (EC2, ECS) e não se aplicam ao Lambda.
+
+Uma empresa está implantando um site estático hospedado em um bucket do Amazon S3. O site deve suportar criptografia em trânsito para os visitantes. Que combinação de ações o desenvolvedor deve tomar para atender a esse requisito? 
+Configure uma distribuição do Amazon CloudFront com um certificado SSL/TLS e Crie uma distribuição do Amazon CloudFront. Defina o bucket do S3 como origem.
+
+Um desenvolvedor está criando um microsserviço de geração de imagens no AWS Lambda. O serviço depende de várias bibliotecas que não estão disponíveis no ambiente de execução do Lambda.
+Qual estratégia o desenvolvedor deve seguir para criar o pacote de implantação do Lambda?
+Crie um arquivo ZIP contendo o código-fonte e todas as bibliotecas dependentes.
+
+Como evitar erros HTTP 500 causados por “limite de conexões excedido” no PostgreSQL em períodos de pico quando a API usa Lambda + API Gateway + RDS?
+A solução adequada é colocar um Amazon RDS Proxy entre a função Lambda e o banco.
+O RDS Proxy administra o pool de conexões, evita que o Lambda abra conexões demais em picos imprevisíveis e garante maior resiliência sem sobrecarregar o banco.
+Explicação:
+	• Funções Lambda escalam rapidamente e podem abrir conexões demais ao mesmo tempo.
+	• Isso esgota o limite do PostgreSQL e causa erros 500.
+	• O RDS Proxy mantém um pool estável e reaproveita conexões.
+	• Isso elimina estouros de conexão e mantém o banco saudável mesmo durante picos.
+
+Como reduzir o impacto de verificações periódicas (scans) em uma tabela grande do DynamoDB que estão consumindo muitos recursos provisionados?
+Use um tamanho de página menor no scan.
+Explicação:
+Ao reduzir o page size, cada operação de leitura consome menos capacidade de leitura de uma só vez. Isso espalha o consumo ao longo do tempo, reduz picos e evita saturar o throughput provisionado da tabela durante as verificações periódicas.
+
+
+
+Para enviar a imagem Docker ao Amazon ECR somente após a compilação bem-sucedida no CodeBuild, basta adicionar uma fase post_build no buildspec.yml, usando o bloco commands para executar o push da imagem.
+
+
+Para validar a atualização antes que o novo conjunto de tarefas receba tráfego, o desenvolvedor deve adicionar um listener ao ALB e configurar no AppSpec o gancho de ciclo de vida BeforeAllowTraffic, vinculando a função Lambda. Esse gancho executa a validação antes de o tráfego real ser direcionado ao novo ambiente.
+
+
+Uma empresa criou um conjunto de APIs usando o Amazon API Gateway e as disponibilizou para empresas parceiras. As APIs possuem cache habilitado em todas as etapas. Os parceiros precisam de um método para invalidar o cache, que possam integrar em seus aplicativos.
+O que os parceiros podem usar para invalidar o cache da API?
+Eles podem passar o cabeçalho HTTP.Cache-Control: max-age=0
+
+Um desenvolvedor está implantando um aplicativo em uma arquitetura de microsserviços no Amazon ECS. Ele precisa escolher a melhor estratégia de alocação de tarefas para MINIMIZAR o número de instâncias utilizadas. Qual estratégia de alocação de tarefas deve ser usada?
+binpack - Atribui tarefas com base na menor quantidade disponível de CPU ou memória. Isso minimiza o número de instâncias em uso.
+
+Para permitir que dois contêineres compartilhem dados (como logs e métricas) no ECS, basta colocar ambos na mesma definição de tarefa e montar um volume compartilhado entre eles. Esse volume, definido na própria task definition, permite que os dois contêineres acessem os mesmos arquivos.
+
+
+Para concluir a atualização de código rapidamente no Amazon ECS usando CodeDeploy, o tipo de implantação adequado é Blue/Green.
+Isso porque o Blue/Green cria a nova versão em paralelo, valida, e depois faz o redirecionamento de tráfego de forma rápida e controlada, reduzindo o tempo de atualização e evitando indisponibilidade.
+
+
+Outas Opcoes: 
+Canary: envia uma parte pequena do tráfego primeiro, depois o restante.
+Linear: desloca o tráfego em partes iguais ao longo do tempo.
+In-place: atualiza diretamente no mesmo ambiente, sem criar outro — mas não é usado para ECS ou Lambda.
+
+
+Uma organização hospeda um site em uma instância do Amazon EC2 em uma sub-rede pública. O site deve permitir acesso público para tráfego HTTPS na porta TCP 443, mas deve aceitar tráfego SSH na porta TCP 22 somente de um intervalo de endereços corporativos acessível por meio de uma VPN.
+Qual configuração de grupo de segurança atenderá a ambos os requisitos?
+Permitir tráfego para a porta 443 a partir de 0.0.0.0/0 e permitir tráfego para a porta 22 a partir de 192.168.0.0/16.
+
+
+x-forwarded-for: indica o IP original do cliente.
+x-forwarded-proto: indica se o cliente acessou usando HTTP ou HTTPS.
+
+
+
+Para garantir acesso somente leitura e cumprir a exigência de criptografia em trânsito, basta atualizar a política do bucket S3 adicionando a condição aws:SecureTransport, obrigando o uso de HTTPS em todas as operações. Isso garante que nenhum cliente consiga acessar o bucket usando HTTP.
+
+
+
+operações idempotentes: Operações idempotentes são ações que, mesmo sendo executadas várias vezes, sempre produzem o mesmo resultado final — sem efeitos adicionais além do primeiro.
+
+
+Para garantir operações idempotentes e tudo ou nada no DynamoDB, o desenvolvedor deve usar TransactWriteItems, que agrupa várias escritas em uma única transação.
+Assim, ou todas as alterações são aplicadas, ou nenhuma é — exatamente o comportamento exigido.
+
+
+Throttling é quando um serviço limita ou bloqueia requisições porque você ultrapassou a capacidade permitida (limite de throughput, chamadas por segundo, banda, etc.).
+
+Pensando de forma simples:
+	• Rate limit = a placa na estrada dizendo velocidade máxima 80 km/h.
+	• Throttling = a polícia te parando quando você passa de 80 km/h.
+
+
+Para evitar falhas de escrita por throttling no DynamoDB sem precisar aumentar muito a capacidade, o desenvolvedor deve implementar retries com recuo exponencial (exponential backoff) na função Lambda.
+Isso espalha as tentativas ao longo do tempo e reduz a chance de novas colisões de taxa.
+
+
+Para construir uma Infraestrutura de Chaves Publicas ou PKI gerenciada na AWS com certificados privados, ACs subordinadas, auditoria no CloudTrail e integração com IAM, a solução correta é usar a AWS Private Certificate Authority (AWS Private CA).
+Ela permite criar uma hierarquia de Autoridades Certificadoras, emitir certificados privados e controlar tudo via IAM, algo que ACM, KMS ou Secrets Manager não oferecem.
+
+Uma equipe de desenvolvedores precisa de acesso somente leitura a uma tabela do Amazon DynamoDB. Os desenvolvedores foram adicionados a um grupo. O que um administrador deve fazer para conceder acesso à equipe, respeitando o princípio do menor privilégio?
+Crie uma política gerenciada pelo cliente com acesso somente leitura ao DynamoDB e especifique o ARN da tabela para o elemento "Recurso". Anexe a política ao grupo.
+Uma aplicação local utiliza servidores Linux e um banco de dados relacional com PostgreSQL. A empresa migrará a aplicação para a AWS e necessita de um serviço gerenciado que cuide do provisionamento de capacidade, balanceamento de carga e escalonamento automático.
+Amazon RDS com PostgreSQL e AWS Elastic Beanstalk
+
+
+Uma empresa de comércio eletrônico gerencia uma loja virtual que utiliza uma API do Amazon API Gateway, a qual expõe uma função AWS Lambda. A função Lambda processa os pedidos e os armazena em um banco de dados Amazon RDS para MySQL. O número de transações aumenta esporadicamente durante campanhas de marketing e, em seguida, cai para perto de zero em períodos de baixa atividade.
+Como um desenvolvedor pode aumentar a elasticidade do sistema da maneira MAIS econômica possível?
+Migre do Amazon RDS para o Amazon Aurora MySQL. Utilize uma política de Auto Scaling do Aurora para dimensionar as réplicas de leitura com base na média de conexões das réplicas do Aurora, obs existe a metrica de utilizar por CPU, porem consigo ter mais exatidao utilizando a metrica com base na media de conexoes.
+
+
+Um aplicativo atende clientes em diversas regiões geográficas. As informações sobre a localização de onde os usuários se conectam são registradas em logs armazenados no Amazon CloudWatch Logs. A empresa precisa publicar uma métrica personalizada do Amazon CloudWatch que rastreie as conexões para cada localização.
+Qual abordagem atenderá a esses requisitos?
+Crie um filtro de métricas do CloudWatch para extrair métricas dos arquivos de log usando a localização como dimensão.
+
+Para analisar a tabela de 50 GB nO DYNAMO o mais rápido possível sem prejudicar o tráfego de produção, o desenvolvedor deve:
+Usar varreduras paralelas (Parallel Scan) → divide a tabela em segmentos e lê vários ao mesmo tempo, acelerando muito a análise.
+Limitar a taxa (throttle interno da aplicação) → para não consumir toda a capacidade e evitar impacto nas leituras de produção.
+Assim, a varredura fica rápida, mas controlada, usando só a capacidade ociosa.
+
+
+Um desenvolvedor está configurando a chave primária para uma tabela do Amazon DynamoDB que registra as compras de uma empresa junto a diversos fornecedores. Cada transação é registrada com os seguintes atributos: supplierId, transactionTime, item e unitCost.
+Qual configuração de chave primária será válida neste caso?
+Uma chave primária composta com supplierId como chave de partição e transactionTime como chave de classificação.
+Chave de partição: supplierId
+Agrupa todas as compras feitas por cada fornecedor.
+Chave de classificação (sort key): transactionTime
+Ordena e diferencia as compras do mesmo fornecedor pelo momento exato em que aconteceram.
+
+Um desenvolvedor está executando consultas em partições compatíveis com o Hive no Athena usando DDL, mas está enfrentando problemas de tempo limite. Qual é a maneira mais eficaz e eficiente de evitar que isso continue acontecendo?
+Utilize o comando MSCK REPAIR TABLE para atualizar os metadados no catálogo.
+O comando MSK REPAIR TABLE verifica o Amazon S3 em busca de partições compatíveis com o Hive que foram adicionadas ao sistema de arquivos após a criação da tabela. Ele compara as partições nos metadados da tabela com as partições no S3. Se novas partições estiverem presentes no local do S3 especificado ao criar a tabela, o comando adiciona essas partições aos metadados e à tabela do Athena. O MSK REPAIR TABLE pode ser mais eficiente que o DDL se houver mais de alguns milhares de partições e o DDL estiver apresentando problemas de tempo limite.
+
+Para acionar a Lambda quando o CodePipeline mudar de estado, você precisa criar uma regra no CloudWatch Events (EventBridge).
+Essa regra escuta os eventos do CodePipeline e chama a Lambda automaticamente.
+
+
+Como escanear uma tabela de 50 GB no DynamoDB o mais rápido possível usando só a capacidade ociosa, sem atrapalhar o tráfego de produção?
+Utilize a operação da API Parallel Scan e limite a taxa.
+
+
+Qual a forma mais barata de criar um endpoint REST para um app de notícias que usa cache sempre que possível e lida com tráfego moderado?
+Utilize o AWS API Gateway com uma função AWS Lambda como backend e habilite o cache no API Gateway.
+
